@@ -1,0 +1,30 @@
+import type { IconType } from "react-icons";
+import { GoArrowUpRight } from "react-icons/go";
+
+interface QuizCardProps {
+    Icon: IconType,
+    bgColor: string,
+    textColor: string,
+    area: string,
+    text: string,
+}
+
+export default function QuizCard({ Icon, bgColor, textColor, area, text}: QuizCardProps) {
+    return(
+        <main className="bg-[#F8F9FB] flex flex-col h-40 w-full border border-[#E1E5EA] rounded-xl justify-center items-start p-4 gap-2 hover:cursor-pointer hover:border-blue-600 hover:-translate-y-2 transition-all duration-300">
+            <section
+            style={{backgroundColor: bgColor }}
+            className="w-12 h-12 rounded-lg flex items-center justify-center">
+                <Icon style={{color: textColor}} className="text-xl"/>
+            </section>
+
+            <section className="flex w-full justify-between">
+                <h1 className="font-semibold text-md text-black">{area}</h1>
+                <GoArrowUpRight className="text-black"/>
+            </section>
+            
+            <h2 className="flex text-xs wrap-break-word text-gray-500">5 perguntas · {text}</h2>
+            
+        </main>
+    )
+}
