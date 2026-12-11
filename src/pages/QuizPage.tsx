@@ -6,6 +6,7 @@ import ProgressBar from "../components/ProgressBar";
 import Question from "../components/Question";
 import { useState } from "react";
 import { Timer } from "../components/Timer";
+import { useNavigate } from "react-router-dom";
 
 // Interface das perguntas
 export interface QuestionProps {
@@ -79,6 +80,11 @@ const quizList: Record<QuizCategory, QuestionProps[]> = {
 
 export default function QuizPage() {
 
+    const navigate = useNavigate()
+    const goHome = () => {
+        navigate('/')
+    }
+
     const [questionNumber, setQuestionNumber] = useState<number>(1);
 
     const next = () => {
@@ -105,7 +111,7 @@ export default function QuizPage() {
 
             <section className="flex flex-col flex-1 px-80 pt-12 gap-6">
 
-                <button className="flex items-center gap-2 text-gray-800">
+                <button onClick={goHome} className="flex items-center gap-2 text-gray-800 hover:cursor-pointer">
                     <FaArrowRight className="rotate-180" />
                     <p>Voltar ao início</p>
                 </button>

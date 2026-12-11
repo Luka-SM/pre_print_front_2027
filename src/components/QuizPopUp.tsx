@@ -1,3 +1,4 @@
+
 import { FaArrowRight } from "react-icons/fa6";
 import QuizCard from "./QuizCard";
 import { LuServer, LuCodeXml, LuBriefcaseBusiness } from "react-icons/lu";
@@ -6,13 +7,21 @@ import { VscTypeHierarchy } from "react-icons/vsc";
 import { BiConversation } from "react-icons/bi";
 import { IoClose } from "react-icons/io5";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface QuizPopUpProps {
     close: () => void,
     open: boolean,
+    selectedArea: string | null,
+    onSelectArea: (area: string) => void,
 }
 
-export default function QuizPopUp({ close, open }: QuizPopUpProps) {
+export default function QuizPopUp({ close, open, selectedArea, onSelectArea }: QuizPopUpProps) {
+    
+    const navigate = useNavigate()
+    const goQuiz = () => {
+        navigate('/quiz-page')
+    }
 
     const devList = [
         {icon: LuServer, bgColor: "#E7EEFF", textColor: "#456ADC", area: "Back-End", text: "Por trás de tudo"},
@@ -21,72 +30,111 @@ export default function QuizPopUp({ close, open }: QuizPopUpProps) {
         {icon: VscTypeHierarchy, bgColor: "#DAF6E9", textColor: "#007F56", area: "Infraestrutura", text: "Conexões que sustentam"},
         {icon: BiConversation, bgColor: "#FFEEDA", textColor: "#D05A2E", area: "Comunicação", text: "Conversas que conectam"},
         {icon: LuBriefcaseBusiness, bgColor: "#F1EBFD", textColor: "#8A5FC9", area: "Business", text: "Estratégia em ação"},
-    ]
+    ];
 
-    const [inputName, setInputName] = useState("")
+    const [inputName, setInputName] = useState("");
+    
 
     const handleInputName = (e: React.ChangeEvent<HTMLInputElement>) => {
-            setInputName(e.target.value)
-    }
+        setInputName(e.target.value);
+    };
+
+    
+
+    // Verifica se o formulário está preenchido
+    const isFormValid = inputName.trim() !== "" && selectedArea !== null;
 
     const handleClose = () => {
-        close()
-
+        close();
+    
         setTimeout(() => {
-            setInputName("")
-          }, 300);
-    }
+            setInputName("");
+        }, 300);
+    };
 
-    // const [disabled, setDisabled] = useState(true)
+    return (
+        <main className={`
+            fixed inset-0 flex items-center justify-center p-4
+            transition-all duration-300
+            ${open
+                ? "z-50 opacity-100 pointer-events-auto"
+                : "-z-10 opacity-0 pointer-events-none"
+            }`}>
 
-    // const handleDisabled = () => {
-    //     if (inputName) {
-    //         setDisabled(false)
-    //     }
-    // }
+            <section className="
+                bg-[#F8F9FB] flex flex-col px-6 pt-4 pb-10
+                w-full max-w-200 max-h-[90dvh]
+                overflow-y-auto scrollbar-none
+                rounded-xl gap-6 shadow-xl
+            ">
 
-    return(
-        <main className={`${open ? `z-2` : `-z-2`} absolute bg-[#F8F9FB] flex flex-col px-6 pt-4 pb-10 w-200 rounded-xl gap-6 transition-all duration-300`}>
-
-            <section>
-                <p className="w-full flex justify-end"><IoClose onClick={handleClose} className="text-3xl text-gray-500 hover:cursor-pointer hover:text-gray-800 transition-colors duration-200"/></p>
-                <p className="text-gray-800 text-xs font-semibold">UM NOVO DESAFIO</p>
-                <h1 className="text-3xl font-bold">Qual é a sua área?</h1>
-                <p className="text-gray-500">Escolha seu desafio e faça parte do placar.</p>
-            </section>
-            
-            <section className="grid grid-cols-3 gap-4">     
-                {devList.map((area) => {
-                    const Icon = area.icon;
-                    return(
-                        <QuizCard
-                        key={area.area}
-                        Icon={Icon}
-                        bgColor={area.bgColor}
-                        textColor={area.textColor}
-                        area={area.area}
-                        text={area.text}
+                <section>
+                    <p className="w-full flex justify-end">
+                        <IoClose
+                            onClick={handleClose}
+                            className="text-3xl text-gray-500 hover:cursor-pointer hover:text-gray-800 transition-colors duration-200"
                         />
-                    )
-                })}
-            </section>
+                    </p>
 
-            <section className="flex flex-col gap-2">
-                <p className="font-semibold">Seu nome no placar</p>
-                <input 
-                type="text"
-                value={inputName}
-                onChange={handleInputName}
-                className="bg-[#F8F9FB] rounded-md px-4 py-2 border border-gray-300 focus:outline-blue-600 placeholder:text-gray-400"
-                placeholder="Como podemos te chamar?"
-                />
-                <p className="text-gray-500 text-xs">Seu nome e resultado aparecerão no placar público.</p>
-            </section>
+                    <p className="text-gray-800 text-xs font-semibold">UM NOVO DESAFIO</p>
+                    <h1 className="text-3xl font-bold">Qual é a sua área?</h1>
+                    <p className="text-gray-500">Escolha seu desafio e faça parte do placar.</p>
+                </section>
 
-            <button className={`${inputName === "" ? `bg-blue-300 hover:cursor-not-allowed` : `bg-blue-600 hover:cursor-pointer hover:scale-103 hover:bg-blue-700`} flex gap-2 text-white w-full py-3 rounded-lg items-center justify-center transition-all duration-300`}>
-                <p className="font-semibold text-lg">Começar quiz</p>
-                <FaArrowRight className="text-white"/>
-            </button>
+                
+                <section className="w-full grid grid-cols-3 gap-4">
+                    {devList.map((area) => {
+                        const Icon = area.icon;
+
+                        return (
+                            <QuizCard
+                                key={area.area}
+                                Icon={Icon}
+                                bgColor={area.bgColor}
+                                textColor={area.textColor}
+                                area={area.area}
+                                text={area.text}
+                                selected={selectedArea === area.area}
+                                onSelect={() => onSelectArea(area.area)}
+                            />
+                        );
+                    })}
+                </section>
+               
+
+                <section className="flex flex-col gap-2">
+                    <p className="font-semibold">Seu nome no placar</p>
+
+                    <input
+                        type="text"
+                        value={inputName}
+                        onChange={handleInputName}
+                        className="bg-[#F8F9FB] rounded-md px-4 py-2 border border-gray-300 focus:outline-blue-600 placeholder:text-gray-400"
+                        placeholder="Como podemos te chamar?"
+                    />
+
+                    <p className="text-gray-500 text-xs">
+                        Seu nome e resultado aparecerão no placar público.
+                    </p>
+                </section>
+
+                <button
+                    disabled={!isFormValid}
+                    onClick={goQuiz}
+                    className={`
+                        flex gap-2 text-white w-full py-3 rounded-lg
+                        items-center justify-center transition-all duration-300
+                        ${isFormValid
+                            ? "bg-blue-600 hover:cursor-pointer hover:scale-103 hover:bg-blue-700"
+                            : "bg-blue-300 cursor-not-allowed"
+                        }
+                    `}
+                >
+                    <p className="font-semibold text-lg">Começar quiz</p>
+                    <FaArrowRight className="text-white"/>
+                </button>
+
+            </section>
         </main>
-    )
+    );
 }

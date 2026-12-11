@@ -1,10 +1,16 @@
-import QuizCard from "./QuizCard";
+
 import { LuServer, LuCodeXml, LuBriefcaseBusiness } from "react-icons/lu";
 import { FiPenTool } from "react-icons/fi";
 import { VscTypeHierarchy } from "react-icons/vsc";
 import { BiConversation } from "react-icons/bi";
+import QuizCardBottomList from "./QuizCardBottomList";
 
-export default function QuizesList() {
+interface QuizesListProps {
+    openPopUp: (area: string) => void;
+    selectedArea: string | null;
+}
+
+export default function QuizesList({ openPopUp, selectedArea }: QuizesListProps) {
 
     const devList = [
         {icon: LuServer, bgColor: "#E7EEFF", textColor: "#456ADC", area: "Back-End", text: "Por trás de tudo"},
@@ -13,23 +19,28 @@ export default function QuizesList() {
         {icon: VscTypeHierarchy, bgColor: "#DAF6E9", textColor: "#007F56", area: "Infraestrutura", text: "Conexões que sustentam"},
         {icon: BiConversation, bgColor: "#FFEEDA", textColor: "#D05A2E", area: "Comunicação", text: "Conversas que conectam"},
         {icon: LuBriefcaseBusiness, bgColor: "#F1EBFD", textColor: "#8A5FC9", area: "Business", text: "Estratégia em ação"},
-    ]
+    ];
 
-    return(
-        <main className="bg-[#F8F9FB] w-full  flex justify-between items-start px-80 gap-4 pt-6 pb-8">
+    return (
+        <main className="bg-[#F8F9FB] w-full flex justify-between items-start px-80 gap-4 pt-6 pb-8">
+
             {devList.map((area) => {
                 const Icon = area.icon;
-                return(
-                    <QuizCard
-                    key={area.area}
-                    Icon={Icon}
-                    bgColor={area.bgColor}
-                    textColor={area.textColor}
-                    area={area.area}
-                    text={area.text}
+
+                return (
+                    <QuizCardBottomList
+                        key={area.area}
+                        Icon={Icon}
+                        bgColor={area.bgColor}
+                        textColor={area.textColor}
+                        area={area.area}
+                        text={area.text}
+                        selected={selectedArea === area.area}
+                        onClick={() => openPopUp(area.area)}
                     />
-                )
+                );
             })}
+
         </main>
-    )
+    );
 }

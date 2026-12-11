@@ -3,11 +3,10 @@ import { LuUsers, LuQrCode } from "react-icons/lu";
 
 interface QrCodeCardProps {
     openPopUp: () => void,
+    quizesDone: number
 }
 
-export default function QrCodeCard({ openPopUp }: QrCodeCardProps) {
-
-    const finishedQuizes = 9
+export default function QrCodeCard({ openPopUp, quizesDone }: QrCodeCardProps) {
 
     return(
         <main className="bg-[#0E1626] w-80 py-6 px-8 rounded-2xl flex flex-col justify-center items-center gap-6">
@@ -31,14 +30,14 @@ export default function QrCodeCard({ openPopUp }: QrCodeCardProps) {
                 <hr className="text-gray-600 flex-1 h-1"/>
             </section>
 
-            <button className="flex gap-2 text-white w-full bg-blue-600 py-2 rounded-lg items-center justify-center hover:cursor-pointer hover:scale-105 hover:bg-blue-700 transition-all duration-300">
-                <p onClick={openPopUp} className="font-semibold text-lg">Responder quiz</p>
+            <button onClick={openPopUp} className="flex gap-2 text-white w-full bg-blue-600 py-2 rounded-lg items-center justify-center hover:cursor-pointer hover:scale-105 hover:bg-blue-700 transition-all duration-300">
+                <p className="font-semibold text-lg">Responder quiz</p>
                 <FaArrowRight className="text-white"/>
             </button>
 
             <section className="flex gap-2 items-center">
                 <LuUsers className="text-gray-400"/>
-                <p className="text-gray-400 text-xs">{finishedQuizes} desafios concluídos</p>
+                <p className="text-gray-400 text-xs">{quizesDone} desafios concluídos</p>
             </section>
         </main>
     )

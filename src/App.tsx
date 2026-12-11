@@ -1,16 +1,13 @@
 import "./App.css"
 import Home from "./pages/Home"
 import QuizPage from "./pages/QuizPage"
-//import QuizPage from "./pages/QuizPage"
-//import HomePage from './pages/HomePage'
+import { Routes, Route } from 'react-router-dom';
 
 export default function App() {
   return (
-    //<HomePage></HomePage>
-    //<QuizPage area="Frontend"/>
-    <main>
-      <Home></Home>
-      <QuizPage></QuizPage>
-    </main>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/quiz-page" element={<QuizPage />} />
+    </Routes>
   )
 }
