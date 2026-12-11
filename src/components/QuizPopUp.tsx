@@ -25,11 +25,31 @@ export default function QuizPopUp({ close, open }: QuizPopUpProps) {
 
     const [inputName, setInputName] = useState("")
 
+    const handleInputName = (e: React.ChangeEvent<HTMLInputElement>) => {
+            setInputName(e.target.value)
+    }
+
+    const handleClose = () => {
+        close()
+
+        setTimeout(() => {
+            setInputName("")
+          }, 300);
+    }
+
+    // const [disabled, setDisabled] = useState(true)
+
+    // const handleDisabled = () => {
+    //     if (inputName) {
+    //         setDisabled(false)
+    //     }
+    // }
+
     return(
         <main className={`${open ? `z-2` : `-z-2`} absolute bg-[#F8F9FB] flex flex-col px-6 pt-4 pb-10 w-200 rounded-xl gap-6 transition-all duration-300`}>
 
             <section>
-                <p className="w-full flex justify-end"><IoClose onClick={close} className="text-3xl text-gray-500 hover:cursor-pointer hover:text-gray-800 transition-colors duration-200"/></p>
+                <p className="w-full flex justify-end"><IoClose onClick={handleClose} className="text-3xl text-gray-500 hover:cursor-pointer hover:text-gray-800 transition-colors duration-200"/></p>
                 <p className="text-gray-800 text-xs font-semibold">UM NOVO DESAFIO</p>
                 <h1 className="text-3xl font-bold">Qual é a sua área?</h1>
                 <p className="text-gray-500">Escolha seu desafio e faça parte do placar.</p>
@@ -56,7 +76,7 @@ export default function QuizPopUp({ close, open }: QuizPopUpProps) {
                 <input 
                 type="text"
                 value={inputName}
-                onChange={(e) => setInputName(e.target.value)}
+                onChange={handleInputName}
                 className="bg-[#F8F9FB] rounded-md px-4 py-2 border border-gray-300 focus:outline-blue-600 placeholder:text-gray-400"
                 placeholder="Como podemos te chamar?"
                 />
