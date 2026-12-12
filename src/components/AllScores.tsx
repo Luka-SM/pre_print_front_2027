@@ -59,29 +59,59 @@ export default function AllScores({ openPopUp }: AllScoresProps) {
         },
     ];
 
-    // Dados vindos do backend (antes era o objeto fixo scoresByArea)
     const [scoresByArea, setScoresByArea] = useState<ScoresByArea>({});
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(true);        // só a primeira carga
+    const [refreshing, setRefreshing] = useState(false); // atualizações manuais
     const [error, setError] = useState(false);
     const [selectedArea, setSelectedArea] = useState("Back-End");
 
-    // Busca o placar uma vez, quando o componente aparece
+    // Primeira carga
     useEffect(() => {
+        let cancelled = false;
+    
         getScores()
-            .then((data) => setScoresByArea(data))
+            .then((data) => {
+                if (!cancelled) setScoresByArea(data);
+            })
             .catch((err) => {
                 console.error("Falha ao buscar placar:", err);
-                setError(true);
+                if (!cancelled) setError(true);
             })
-            .finally(() => setLoading(false));
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
+    
+        // Evita atualizar estado se o componente for desmontado antes da resposta
+        return () => {
+            cancelled = true;
+        };
     }, []);
+    
+
+    // Clique no ícone de atualizar
+    const handleRefresh = async () => {
+        if (refreshing) return;
+    
+        setRefreshing(true);
+        setError(false);
+    
+        try {
+            const data = await getScores();
+            setScoresByArea(data);
+        } catch (err) {
+            console.error("Falha ao atualizar placar:", err);
+            setError(true);
+        } finally {
+            setRefreshing(false);
+        }
+    };
 
     const totalParticipants = Object.values(scoresByArea).reduce(
         (total, area) => total + area.length,
         0
     );
 
-    // Área sem resultados ainda: usa lista vazia em vez de undefined
+    // Área sem resultados: usa lista vazia em vez de undefined
     const selectedScore = scoresByArea[selectedArea] ?? [];
 
     return (
@@ -94,18 +124,26 @@ export default function AllScores({ openPopUp }: AllScoresProps) {
                     onSelectArea={setSelectedArea}
                 />
 
-                {loading && <p className="text-gray-500 mt-4">Carregando placar...</p>}
-
-                {error && (
-                    <p className="text-red-600 mt-4">Não foi possível carregar o placar.</p>
+                {loading && (
+                    <p className="text-gray-500 mt-4">Carregando placar...</p>
                 )}
 
-                {!loading && !error && (
-                    <Score
-                        key={selectedArea}
-                        area={selectedArea}
-                        score={selectedScore}
-                    />
+                {!loading && (
+                    <>
+                        {error && (
+                            <p className="text-red-600 mt-4">
+                                Não foi possível atualizar o placar.
+                            </p>
+                        )}
+
+                        <Score
+                            key={selectedArea}
+                            area={selectedArea}
+                            score={selectedScore}
+                            onRefresh={handleRefresh}
+                            refreshing={refreshing}
+                        />
+                    </>
                 )}
 
             </section>
