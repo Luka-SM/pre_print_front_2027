@@ -44,17 +44,17 @@ export default function Question({
     ];
 
     return (
-        <main className="flex flex-col gap-8">
+        <main className="flex flex-col gap-6 sm:gap-8">
             <section className="flex flex-col gap-4">
                 <p className="text-xs text-gray-800 font-semibold">
                     PERGUNTA {String(questionNumber).padStart(2, "0")}
                 </p>
 
-                <h1 className="text-3xl font-bold wrap-break-word">
+                <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold wrap-break-word">
                     {currentQuestion.question}
                 </h1>
 
-                <section className="flex flex-col gap-4">
+                <section className="flex flex-col gap-3 sm:gap-4">
                     {answerList.map((answer) => {
                         const isSelected = selectedAnswer === answer.option;
 
@@ -63,9 +63,9 @@ export default function Question({
                                 key={answer.option}
                                 onClick={() => onSelectAnswer(answer.option)}
                                 className={`
-                                    flex gap-6 px-4 py-4 border rounded-md
+                                    flex gap-4 sm:gap-6 px-3 sm:px-4 py-3 sm:py-4 border rounded-md
                                     cursor-pointer transition-all duration-300
-                                    hover:scale-102 hover:bg-blue-100
+                                    md:hover:scale-102 hover:bg-blue-100
                                     ${isSelected
                                         ? "bg-blue-200 border-blue-600"
                                         : "bg-[#F8F9FB] border-gray-400"
@@ -74,7 +74,7 @@ export default function Question({
                             >
                                 <h2
                                     className={`
-                                        border rounded-md px-2
+                                        border rounded-md px-2 h-fit shrink-0
                                         ${isSelected
                                             ? "border-blue-600 text-blue-700"
                                             : "border-gray-400"
@@ -84,7 +84,7 @@ export default function Question({
                                     {answer.option}
                                 </h2>
 
-                                <p>{answer.value}</p>
+                                <p className="text-sm sm:text-base wrap-break-word min-w-0">{answer.value}</p>
                             </article>
                         );
                     })}
@@ -93,7 +93,7 @@ export default function Question({
 
             <hr className="w-full text-gray-300" />
 
-            <section className="flex justify-between">
+            <section className="flex justify-between gap-2">
                 <button
                     onClick={prevNumber}
                     disabled={questionNumber === 1}
@@ -108,9 +108,9 @@ export default function Question({
                     disabled={!selectedAnswer}
                     className={`
                         flex gap-2 items-center text-white font-semibold
-                        py-2 px-4 rounded-md transition-all duration-300
+                        py-2 px-3 sm:px-4 text-sm sm:text-base rounded-md transition-all duration-300
                         ${selectedAnswer
-                            ? "bg-blue-500 hover:cursor-pointer hover:scale-105 hover:bg-blue-600"
+                            ? "bg-blue-500 hover:cursor-pointer md:hover:scale-105 hover:bg-blue-600"
                             : "bg-blue-300 cursor-not-allowed"
                         }
                     `}

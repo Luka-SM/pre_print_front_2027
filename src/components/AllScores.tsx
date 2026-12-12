@@ -115,19 +115,19 @@ export default function AllScores({ openPopUp }: AllScoresProps) {
     const selectedScore = scoresByArea[selectedArea] ?? [];
 
     return (
-        <main className="bg-[#F8F9FB] flex w-full items-start justify-between px-80 pb-8 gap-8">
-            <section className="h-180 w-full">
-
+        <main className="bg-[#F8F9FB] flex flex-col lg:flex-row w-full items-center lg:items-start justify-between px-4 sm:px-8 md:px-16 lg:px-32 xl:px-80 pb-8 gap-8">
+            <section className="h-auto lg:h-180 w-full">
+    
                 <ScoreFilter
                     areasList={devList}
                     selectedArea={selectedArea}
                     onSelectArea={setSelectedArea}
                 />
-
+    
                 {loading && (
                     <p className="text-gray-500 mt-4">Carregando placar...</p>
                 )}
-
+    
                 {!loading && (
                     <>
                         {error && (
@@ -135,7 +135,7 @@ export default function AllScores({ openPopUp }: AllScoresProps) {
                                 Não foi possível atualizar o placar.
                             </p>
                         )}
-
+    
                         <Score
                             key={selectedArea}
                             area={selectedArea}
@@ -145,9 +145,9 @@ export default function AllScores({ openPopUp }: AllScoresProps) {
                         />
                     </>
                 )}
-
+    
             </section>
-
+    
             <QrCodeCard
                 quizesDone={totalParticipants}
                 openPopUp={openPopUp}

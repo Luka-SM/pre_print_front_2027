@@ -22,11 +22,11 @@ export default function QuizesList({ openPopUp, selectedArea }: QuizesListProps)
     ];
 
     return (
-        <main className="bg-[#F8F9FB] w-full flex justify-between items-start px-80 gap-4 pt-6 pb-8">
-
+        <main className="bg-[#F8F9FB] w-full grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 items-start px-4 sm:px-8 md:px-16 lg:px-32 xl:px-80 gap-3 sm:gap-4 pt-6 pb-8">
+    
             {devList.map((area) => {
                 const Icon = area.icon;
-
+    
                 return (
                     <QuizCardBottomList
                         key={area.area}
@@ -40,7 +40,7 @@ export default function QuizesList({ openPopUp, selectedArea }: QuizesListProps)
                     />
                 );
             })}
-
+    
         </main>
     );
 }

@@ -13,7 +13,7 @@ export function Timer({ seconds }: TimerProps) {
     };
 
     return (
-        <main className="bg-[#F8F9FB] flex gap-2 h-fit items-center border rounded-md px-4 py-2 text-lg font-semibold">
+        <main className="bg-[#F8F9FB] flex gap-2 h-fit items-center border rounded-md px-3 sm:px-4 py-2 text-base sm:text-lg font-semibold">
             <LuClock4 />
             {formatTime(seconds)}
         </main>

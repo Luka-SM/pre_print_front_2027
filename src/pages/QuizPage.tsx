@@ -113,8 +113,8 @@ export default function QuizPage() {
     return (
         <main className="bg-white flex flex-col w-full min-h-screen">
             <Header />
-
-            <section className="flex flex-col flex-1 px-80 pt-12 gap-6">
+    
+            <section className="flex flex-col flex-1 px-4 sm:px-8 md:px-16 lg:px-32 xl:px-80 pt-6 sm:pt-12 pb-8 gap-4 sm:gap-6">
                 <button
                     onClick={goHome}
                     className="flex items-center gap-2 text-gray-800 hover:cursor-pointer"
@@ -122,29 +122,31 @@ export default function QuizPage() {
                     <FaArrowRight className="rotate-180" />
                     <p>Voltar ao início</p>
                 </button>
-
-                <article className="flex justify-between">
-                    <div className="flex items-center gap-4">
-                        <div className="bg-[#DEF2FE] flex h-fit justify-center items-center p-4 rounded-lg">
-                            <LuCodeXml className="text-2xl text-[#007FC8]" />
+    
+                <article className="flex flex-col sm:flex-row sm:justify-between gap-4">
+                    <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                        <div className="bg-[#DEF2FE] flex h-fit justify-center items-center p-3 sm:p-4 rounded-lg shrink-0">
+                            <LuCodeXml className="text-xl sm:text-2xl text-[#007FC8]" />
                         </div>
-
-                        <div className="flex flex-col">
-                            <h2 className="text-gray-800 font-semibold">SEU DESAFIO</h2>
-                            <h1 className="font-bold text-3xl">
+    
+                        <div className="flex flex-col min-w-0">
+                            <h2 className="text-gray-800 font-semibold text-sm sm:text-base">SEU DESAFIO</h2>
+                            <h1 className="font-bold text-2xl sm:text-3xl wrap-break-word">
                                 Quiz de {currentQuiz}
                             </h1>
                         </div>
                     </div>
-
-                    <Timer seconds={seconds}/>
+    
+                    <div className="self-start sm:self-auto">
+                        <Timer seconds={seconds}/>
+                    </div>
                 </article>
-
+    
                 <ProgressBar
                     questionNumber={questionNumber}
                     totalQuestions={currentQuestions.length}
                 />
-
+    
                 <Question
                     questionNumber={questionNumber}
                     nextNumber={nextNumber}
