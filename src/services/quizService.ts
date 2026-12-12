@@ -1,14 +1,5 @@
 import { request } from "./api";
 
-// Variação: se a API já devolve agrupado e ordenado
-
-// Nesse caso, apague ApiResult, timeToSeconds e a versão acima de getScores, e use apenas:
-
-// ts
-// export function getScores() {
-//     return request<ScoresByArea>("/results", { method: "GET" });
-// }
-
 /* ---------- POST: salvar resultado ---------- */
 
 export interface QuizResultPayload {
@@ -20,7 +11,7 @@ export interface QuizResultPayload {
 }
 
 export interface QuizResultResponse {
-    id: string; // ajuste conforme o que sua API devolve
+    id: string;
 }
 
 export function saveQuizResult(payload: QuizResultPayload) {
@@ -42,15 +33,14 @@ export interface ScoreEntry {
 
 export type ScoresByArea = Record<string, ScoreEntry[]>;
 
-// Formato que a API devolve (ajuste conforme a sua)
 interface ApiResult {
+    id: string;
     name: string;
     area: string;
     correctAnswers: number;
     time: string;
 }
 
-// Converte "mm:ss" em segundos, para desempatar por tempo
 const timeToSeconds = (time: string) => {
     const [m, s] = time.split(":").map(Number);
     return m * 60 + s;
@@ -61,7 +51,6 @@ export async function getScores(): Promise<ScoresByArea> {
 
     const grouped: ScoresByArea = {};
 
-    // Agrupa por área
     for (const item of results) {
         if (!grouped[item.area]) grouped[item.area] = [];
         grouped[item.area].push({
@@ -72,7 +61,6 @@ export async function getScores(): Promise<ScoresByArea> {
         });
     }
 
-    // Ordena (mais pontos primeiro; empate: menor tempo) e numera a posição
     for (const area in grouped) {
         grouped[area].sort(
             (a, b) =>

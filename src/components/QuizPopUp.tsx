@@ -119,6 +119,7 @@ export default function QuizPopUp({ close, open, selectedArea, onSelectArea }: Q
                         type="text"
                         value={inputName}
                         onChange={handleInputName}
+                        maxLength={60}
                         className="bg-[#F8F9FB] rounded-md px-4 py-2 border border-gray-300 focus:outline-blue-600 placeholder:text-gray-400"
                         placeholder="Como podemos te chamar?"
                     />

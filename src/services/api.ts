@@ -1,4 +1,4 @@
-const BASE_URL = "api123"; // troque pela URL real, ex.: "https://api123.com/api"
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "/api").replace(/\/+$/, "");
 
 export async function request<T>(
     endpoint: string,

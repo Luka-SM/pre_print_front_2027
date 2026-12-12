@@ -1,75 +1,50 @@
-# React + TypeScript + Vite
+# Quiz Dev Community
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação de quiz e ranking feita com React, TypeScript e Vite. O projeto inclui uma API local em Node.js para salvar e consultar os resultados; os dados ficam em `api/data/results.json`.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20.19+ ou 22.12+
+- npm
 
-## React Compiler
+## Executar localmente
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Instale as dependências uma vez:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Inicie a API em um terminal:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run dev:api
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Inicie o frontend em outro terminal:
 
+```bash
+npm run dev
+```
+
+Abra o endereço mostrado pelo Vite, normalmente <http://localhost:5173>. Escolha uma área, informe seu nome e complete o quiz. Ao chegar à tela de resultado, o frontend envia o resultado à API. Use **Ver placar** para voltar à página inicial e ver o resultado no ranking daquela área.
+
+No PowerShell do Windows, se a política de execução bloquear `npm`, use `npm.cmd` no lugar, por exemplo `npm.cmd run dev:api`.
+
+## API
+
+- `GET /health`: confirma que a API está ativa.
+- `GET /results`: lista os resultados salvos.
+- `POST /results`: salva um resultado com `name`, `area`, `questions`, `correctAnswers` e `time` (`mm:ss`).
+
+Durante o desenvolvimento, o Vite encaminha `/api/*` para `http://127.0.0.1:3001/*`. Para usar outro endereço de API no frontend, defina `VITE_API_BASE_URL` antes de iniciar/buildar o Vite. Para redirecionar o proxy local, defina `API_PROXY_TARGET`. A API aceita `PORT` para trocar a porta e `RESULTS_FILE` para escolher o arquivo JSON de persistência.
+
+Os resultados são armazenados localmente em JSON, adequados para desenvolvimento e demonstração; para produção, use um banco de dados e armazenamento compatíveis com o ambiente de hospedagem.
+
+## Verificações
+
+```bash
+npm run test:api
+npm run lint
+npm run build
 ```
