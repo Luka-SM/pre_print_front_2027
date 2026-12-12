@@ -19,9 +19,18 @@ interface QuizPopUpProps {
 export default function QuizPopUp({ close, open, selectedArea, onSelectArea }: QuizPopUpProps) {
     
     const navigate = useNavigate()
-    const goQuiz = () => {
-        navigate('/quiz-page')
-    }
+
+    const handleStartQuiz = () => {
+        if (!selectedArea || inputName.trim() === "") return;
+    
+        navigate("/quiz-page", {
+            state: {
+                area: selectedArea,
+                name: inputName
+            }
+        });
+    };
+    
 
     const devList = [
         {icon: LuServer, bgColor: "#E7EEFF", textColor: "#456ADC", area: "Back-End", text: "Por trás de tudo"},
@@ -120,7 +129,7 @@ export default function QuizPopUp({ close, open, selectedArea, onSelectArea }: Q
 
                 <button
                     disabled={!isFormValid}
-                    onClick={goQuiz}
+                    onClick={handleStartQuiz}
                     className={`
                         flex gap-2 text-white w-full py-3 rounded-lg
                         items-center justify-center transition-all duration-300

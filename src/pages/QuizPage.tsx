@@ -6,7 +6,7 @@ import ProgressBar from "../components/ProgressBar";
 import Question from "../components/Question";
 import { useState } from "react";
 import { Timer } from "../components/Timer";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 // Interface das perguntas
 export interface QuestionProps {
@@ -16,6 +16,7 @@ export interface QuestionProps {
     optionB: string;
     optionC: string;
     optionD: string;
+    correctAnswer: "A" | "B" | "C" | "D";
 }
 
 // Categorias disponíveis
@@ -30,67 +31,363 @@ type QuizCategory =
 // Estrutura dos quizzes
 const quizList: Record<QuizCategory, QuestionProps[]> = {
     Backend: [
-        { questionNumber: 1, question: "Pergunta Backend 1?", optionA: "Backend 11", optionB: "Backend 12", optionC: "Backend 13", optionD: "Backend 14" },
-        { questionNumber: 2, question: "Pergunta Backend 2?", optionA: "Backend 21", optionB: "Backend 22", optionC: "Backend 23", optionD: "Backend 24" },
-        { questionNumber: 3, question: "Pergunta Backend 3?", optionA: "Backend 31", optionB: "Backend 32", optionC: "Backend 33", optionD: "Backend 34" },
-        { questionNumber: 4, question: "Pergunta Backend 4?", optionA: "Backend 41", optionB: "Backend 42", optionC: "Backend 43", optionD: "Backend 44" },
-        { questionNumber: 5, question: "Pergunta Backend 5?", optionA: "Backend 51", optionB: "Backend 52", optionC: "Backend 53", optionD: "Backend 54" },
+        {
+            questionNumber: 1,
+            question: "Qual linguagem é frequentemente utilizada para desenvolver APIs no backend?",
+            optionA: "HTML",
+            optionB: "Node.js",
+            optionC: "CSS",
+            optionD: "Figma",
+            correctAnswer: "B"
+        },
+        {
+            questionNumber: 2,
+            question: "O que é uma API?",
+            optionA: "Uma linguagem de estilização",
+            optionB: "Um banco de dados",
+            optionC: "Uma interface de comunicação entre sistemas",
+            optionD: "Um editor de código",
+            correctAnswer: "C"
+        },
+        {
+            questionNumber: 3,
+            question: "Qual é a principal função de um banco de dados?",
+            optionA: "Armazenar e organizar informações",
+            optionB: "Criar interfaces visuais",
+            optionC: "Compilar arquivos CSS",
+            optionD: "Hospedar imagens localmente",
+            correctAnswer: "A"
+        },
+        {
+            questionNumber: 4,
+            question: "O que significa CRUD?",
+            optionA: "Create, Run, Update, Delete",
+            optionB: "Connect, Read, Upload, Deploy",
+            optionC: "Code, Render, Use, Debug",
+            optionD: "Create, Read, Update, Delete",
+            correctAnswer: "D"
+        },
+        {
+            questionNumber: 5,
+            question: "Qual protocolo é utilizado para comunicação entre clientes e servidores na web?",
+            optionA: "FTP",
+            optionB: "HTTP",
+            optionC: "SMTP",
+            optionD: "SSH",
+            correctAnswer: "B"
+        },
     ],
 
+    
     Frontend: [
-        { questionNumber: 1, question: "Qual linguagem define a estrutura de uma página web?", optionA: "CSS", optionB: "SQL", optionC: "HTML", optionD: "Python" },
-        { questionNumber: 2, question: "Qual propriedade CSS cria um layout flexível?", optionA: "display: flex", optionB: "position: fixed", optionC: "text-align: center", optionD: "font-style: italic" },
-        { questionNumber: 3, question: "No React, para que serve o useState?", optionA: "Fazer consultas SQL", optionB: "Configurar o servidor", optionC: "Importar imagens", optionD: "Gerenciar o estado de um componente" },
-        { questionNumber: 4, question: "O que caracteriza um site responsivo?", optionA: "Usa apenas imagens", optionB: "Adapta-se a diferentes tamanhos de tela", optionC: "Funciona somente no computador", optionD: "Não utiliza JavaScript" },
-        { questionNumber: 5, question: "Qual atributo fornece uma descrição textual para uma imagem?", optionA: "href", optionB: "class", optionC: "alt", optionD: "id" },
+        {
+            questionNumber: 1,
+            question: "Qual linguagem define a estrutura de uma página web?",
+            optionA: "CSS",
+            optionB: "SQL",
+            optionC: "HTML",
+            optionD: "Python",
+            correctAnswer: "C"
+        },
+        {
+            questionNumber: 2,
+            question: "Qual propriedade CSS cria um layout flexível?",
+            optionA: "display: flex",
+            optionB: "position: fixed",
+            optionC: "text-align: center",
+            optionD: "font-style: italic",
+            correctAnswer: "A"
+        },
+        {
+            questionNumber: 3,
+            question: "No React, para que serve o useState?",
+            optionA: "Fazer consultas SQL",
+            optionB: "Configurar o servidor",
+            optionC: "Importar imagens",
+            optionD: "Gerenciar o estado de um componente",
+            correctAnswer: "D"
+        },
+        {
+            questionNumber: 4,
+            question: "O que caracteriza um site responsivo?",
+            optionA: "Usa apenas imagens",
+            optionB: "Adapta-se a diferentes tamanhos de tela",
+            optionC: "Funciona somente no computador",
+            optionD: "Não utiliza JavaScript",
+            correctAnswer: "B"
+        },
+        {
+            questionNumber: 5,
+            question: "Qual atributo fornece uma descrição textual para uma imagem?",
+            optionA: "href",
+            optionB: "class",
+            optionC: "alt",
+            optionD: "id",
+            correctAnswer: "C"
+        },
     ],
+
 
     UXUI: [
-        { questionNumber: 1, question: "Pergunta UXUI 1?", optionA: "UXUI 11", optionB: "UXUI 12", optionC: "UXUI 13", optionD: "UXUI 14" },
-        { questionNumber: 2, question: "Pergunta UXUI 2?", optionA: "UXUI 21", optionB: "UXUI 22", optionC: "UXUI 23", optionD: "UXUI 24" },
-        { questionNumber: 3, question: "Pergunta UXUI 3?", optionA: "UXUI 31", optionB: "UXUI 32", optionC: "UXUI 33", optionD: "UXUI 34" },
-        { questionNumber: 4, question: "Pergunta UXUI 4?", optionA: "UXUI 41", optionB: "UXUI 42", optionC: "UXUI 43", optionD: "UXUI 44" },
-        { questionNumber: 5, question: "Pergunta UXUI 5?", optionA: "UXUI 51", optionB: "UXUI 52", optionC: "UXUI 53", optionD: "UXUI 54" },
+        {
+            questionNumber: 1,
+            question: "Qual é a principal diferença entre UX e UI?",
+            optionA: "UX trata da experiência; UI trata da interface visual",
+            optionB: "UX trata apenas de cores; UI trata de programação",
+            optionC: "Ambos são exclusivamente linguagens de programação",
+            optionD: "Não existe diferença entre eles",
+            correctAnswer: "A"
+        },
+        {
+            questionNumber: 2,
+            question: "O que é um wireframe?",
+            optionA: "Uma versão final de um aplicativo",
+            optionB: "Um código utilizado no backend",
+            optionC: "Uma representação estrutural simplificada de uma interface",
+            optionD: "Um banco de dados visual",
+            correctAnswer: "C"
+        },
+        {
+            questionNumber: 3,
+            question: "Qual é o objetivo de um teste de usabilidade?",
+            optionA: "Verificar a velocidade do servidor",
+            optionB: "Avaliar a facilidade de uso de um produto",
+            optionC: "Encontrar erros de sintaxe",
+            optionD: "Medir o desempenho financeiro",
+            correctAnswer: "B"
+        },
+        {
+            questionNumber: 4,
+            question: "O que é prototipagem?",
+            optionA: "A criação de um banco de dados",
+            optionB: "A publicação definitiva de um produto",
+            optionC: "A configuração de um servidor",
+            optionD: "A criação de uma representação interativa de uma solução",
+            correctAnswer: "D"
+        },
+        {
+            questionNumber: 5,
+            question: "O que significa design responsivo?",
+            optionA: "Um design que utiliza apenas cores neutras",
+            optionB: "Um design exclusivo para computadores",
+            optionC: "Uma interface que se adapta a diferentes dispositivos e telas",
+            optionD: "Uma interface sem imagens",
+            correctAnswer: "C"
+        },
     ],
 
     Infraestrutura: [
-        { questionNumber: 1, question: "Pergunta Infraestrutura 1?", optionA: "Infraestrutura 11", optionB: "Infraestrutura 12", optionC: "Infraestrutura 13", optionD: "Infraestrutura 14" },
-        { questionNumber: 2, question: "Pergunta Infraestrutura 2?", optionA: "Infraestrutura 21", optionB: "Infraestrutura 22", optionC: "Infraestrutura 23", optionD: "Infraestrutura 24" },
-        { questionNumber: 3, question: "Pergunta Infraestrutura 3?", optionA: "Infraestrutura 31", optionB: "Infraestrutura 32", optionC: "Infraestrutura 33", optionD: "Infraestrutura 34" },
-        { questionNumber: 4, question: "Pergunta Infraestrutura 4?", optionA: "Infraestrutura 41", optionB: "Infraestrutura 42", optionC: "Infraestrutura 43", optionD: "Infraestrutura 44" },
-        { questionNumber: 5, question: "Pergunta Infraestrutura 5?", optionA: "Infraestrutura 51", optionB: "Infraestrutura 52", optionC: "Infraestrutura 53", optionD: "Infraestrutura 54" },
+        {
+            questionNumber: 1,
+            question: "O que é computação em nuvem?",
+            optionA: "Armazenamento exclusivo em dispositivos físicos",
+            optionB: "Uma linguagem de programação",
+            optionC: "Entrega de recursos computacionais pela internet",
+            optionD: "Um sistema operacional",
+            correctAnswer: "C"
+        },
+        {
+            questionNumber: 2,
+            question: "Qual é a função de um servidor?",
+            optionA: "Criar layouts de páginas",
+            optionB: "Fornecer serviços e recursos para outros dispositivos",
+            optionC: "Editar arquivos de imagem",
+            optionD: "Desenvolver protótipos",
+            correctAnswer: "B"
+        },
+        {
+            questionNumber: 3,
+            question: "O que significa DNS?",
+            optionA: "Domain Name System",
+            optionB: "Digital Network Security",
+            optionC: "Data Number Service",
+            optionD: "Dynamic Network Software",
+            correctAnswer: "A"
+        },
+        {
+            questionNumber: 4,
+            question: "Qual é a principal função de um firewall?",
+            optionA: "Aumentar a velocidade do processador",
+            optionB: "Armazenar arquivos",
+            optionC: "Gerenciar interfaces gráficas",
+            optionD: "Monitorar e controlar o tráfego de rede",
+            correctAnswer: "D"
+        },
+        {
+            questionNumber: 5,
+            question: "O que é backup?",
+            optionA: "Uma atualização de software",
+            optionB: "Uma configuração de rede",
+            optionC: "Uma cópia de segurança dos dados",
+            optionD: "Um tipo de servidor",
+            correctAnswer: "C"
+        },
     ],
 
     Comunicação: [
-        { questionNumber: 1, question: "Pergunta Comunicação 1?", optionA: "Comunicação 11", optionB: "Comunicação 12", optionC: "Comunicação 13", optionD: "Comunicação 14" },
-        { questionNumber: 2, question: "Pergunta Comunicação 2?", optionA: "Comunicação 21", optionB: "Comunicação 22", optionC: "Comunicação 23", optionD: "Comunicação 24" },
-        { questionNumber: 3, question: "Pergunta Comunicação 3?", optionA: "Comunicação 31", optionB: "Comunicação 32", optionC: "Comunicação 33", optionD: "Comunicação 34" },
-        { questionNumber: 4, question: "Pergunta Comunicação 4?", optionA: "Comunicação 41", optionB: "Comunicação 42", optionC: "Comunicação 43", optionD: "Comunicação 44" },
-        { questionNumber: 5, question: "Pergunta Comunicação 5?", optionA: "Comunicação 51", optionB: "Comunicação 52", optionC: "Comunicação 53", optionD: "Comunicação 54" },
+        {
+            questionNumber: 1,
+            question: "Qual é um elemento essencial do processo de comunicação?",
+            optionA: "Hardware",
+            optionB: "Emissor, mensagem e receptor",
+            optionC: "Banco de dados",
+            optionD: "Código-fonte",
+            correctAnswer: "B"
+        },
+        {
+            questionNumber: 2,
+            question: "O que caracteriza uma comunicação assertiva?",
+            optionA: "Expressar ideias com clareza e respeito",
+            optionB: "Impor opiniões sem ouvir os outros",
+            optionC: "Evitar qualquer tipo de diálogo",
+            optionD: "Utilizar apenas mensagens escritas",
+            correctAnswer: "A"
+        },
+        {
+            questionNumber: 3,
+            question: "O que é escuta ativa?",
+            optionA: "Falar continuamente durante uma conversa",
+            optionB: "Ignorar opiniões diferentes",
+            optionC: "Ouvir apenas as informações importantes",
+            optionD: "Prestar atenção e demonstrar compreensão ao interlocutor",
+            correctAnswer: "D"
+        },
+        {
+            questionNumber: 4,
+            question: "Qual é o principal objetivo do feedback?",
+            optionA: "Criticar o trabalho de alguém",
+            optionB: "Evitar conversas difíceis",
+            optionC: "Fornecer informações para melhorar o desempenho",
+            optionD: "Comparar pessoas de uma equipe",
+            correctAnswer: "C"
+        },
+        {
+            questionNumber: 5,
+            question: "O que é comunicação não verbal?",
+            optionA: "Comunicação feita exclusivamente por e-mail",
+            optionB: "Transmissão de mensagens por gestos, expressões e postura",
+            optionC: "Comunicação feita apenas por telefone",
+            optionD: "Uso de palavras técnicas em uma conversa",
+            correctAnswer: "B"
+        },
     ],
+    
 
     Business: [
-        { questionNumber: 1, question: "Pergunta Business 1?", optionA: "Business 11", optionB: "Business 12", optionC: "Business 13", optionD: "Business 14" },
-        { questionNumber: 2, question: "Pergunta Business 2?", optionA: "Business 21", optionB: "Business 22", optionC: "Business 23", optionD: "Business 24" },
-        { questionNumber: 3, question: "Pergunta Business 3?", optionA: "Business 31", optionB: "Business 32", optionC: "Business 33", optionD: "Business 34" },
-        { questionNumber: 4, question: "Pergunta Business 4?", optionA: "Business 41", optionB: "Business 42", optionC: "Business 43", optionD: "Business 44" },
-        { questionNumber: 5, question: "Pergunta Business 5?", optionA: "Business 51", optionB: "Business 52", optionC: "Business 53", optionD: "Business 54" },
+        {
+            questionNumber: 1,
+            question: "O que é um modelo de negócio?",
+            optionA: "Um planejamento de design",
+            optionB: "Um conjunto de regras de programação",
+            optionC: "A forma como uma empresa cria e gera valor",
+            optionD: "Um relatório financeiro isolado",
+            correctAnswer: "C"
+        },
+        {
+            questionNumber: 2,
+            question: "O que significa KPI?",
+            optionA: "Key Performance Indicator",
+            optionB: "Knowledge Process Integration",
+            optionC: "Key Product Information",
+            optionD: "Knowledge Performance Index",
+            correctAnswer: "A"
+        },
+        {
+            questionNumber: 3,
+            question: "Qual é o principal objetivo de uma análise SWOT?",
+            optionA: "Desenvolver interfaces",
+            optionB: "Calcular impostos",
+            optionC: "Definir linguagens de programação",
+            optionD: "Identificar forças, fraquezas, oportunidades e ameaças",
+            correctAnswer: "D"
+        },
+        {
+            questionNumber: 4,
+            question: "O que é público-alvo?",
+            optionA: "Todos os funcionários de uma empresa",
+            optionB: "Grupo de pessoas que uma empresa deseja alcançar",
+            optionC: "A equipe responsável pelas vendas",
+            optionD: "Os concorrentes de uma marca",
+            correctAnswer: "B"
+        },
+        {
+            questionNumber: 5,
+            question: "O que é ROI?",
+            optionA: "Retorno sobre o investimento",
+            optionB: "Registro operacional interno",
+            optionC: "Relatório de organização institucional",
+            optionD: "Rendimento operacional integrado",
+            correctAnswer: "A"
+        },
     ],
+};
+
+const areaMapping: Record<string, QuizCategory> = {
+    "Back-End": "Backend",
+    "Front-End": "Frontend",
+    "UX/UI": "UXUI",
+    "Infraestrutura": "Infraestrutura",
+    "Comunicação": "Comunicação",
+    "Business": "Business",
 };
 
 export default function QuizPage() {
 
     const navigate = useNavigate()
     const goHome = () => {
-        navigate('/')
+        navigate("/")
     }
+
+    const location = useLocation();
+
+    const selectedArea: string = location.state?.area
 
     const [questionNumber, setQuestionNumber] = useState<number>(1);
 
     const next = () => {
+        const currentQuestion = currentQuestions[questionNumber - 1];
+        const selectedAnswer = answersByQuestion[questionNumber];
+    
+        // Não avança sem selecionar uma resposta
+        if (!selectedAnswer) return;
+    
+        const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+    
+        // Verifica se essa pergunta já foi contabilizada
+        const previousResult = scoredAnswers[questionNumber];
+    
+        if (previousResult === undefined) {
+            // Primeira vez contabilizando essa pergunta
+            if (isCorrect) {
+                setPoints((prev) => prev + 1);
+            }
+        } else if (previousResult !== isCorrect) {
+            // Ajusta a pontuação caso a resposta tenha sido alterada
+            setPoints((prev) => prev + (isCorrect ? 1 : -1));
+        }
+    
+        setScoredAnswers((prev) => ({
+            ...prev,
+            [questionNumber]: isCorrect
+        }));
+    
         if (questionNumber < currentQuestions.length) {
             setQuestionNumber((prev) => prev + 1);
+        } else {
+            // Aqui você poderá finalizar o quiz e salvar o resultado
+            console.log("Pontuação final:", points + (
+                previousResult === undefined
+                    ? (isCorrect ? 1 : 0)
+                    : (previousResult !== isCorrect ? (isCorrect ? 1 : -1) : 0)
+            ));
         }
+    };
+
+    const handleSelectAnswer = (answer: "A" | "B" | "C" | "D") => {
+        setAnswersByQuestion((prev) => ({
+            ...prev,
+            [questionNumber]: answer
+        }));
     };
 
     const prev = () => {
@@ -99,11 +396,23 @@ export default function QuizPage() {
         }
     };
 
-    // Categoria selecionada
-    const currentQuiz: QuizCategory = "Business";
+    // Identifica o quiz correspondente
+    const currentQuiz = areaMapping[selectedArea] || "Business";
 
     // Perguntas da categoria selecionada
     const currentQuestions = quizList[currentQuiz];
+
+    const [points, setPoints] = useState(0);
+
+    // Guarda a alternativa escolhida em cada pergunta
+    const [answersByQuestion, setAnswersByQuestion] = useState<
+        Record<number, "A" | "B" | "C" | "D">
+    >({});
+
+    // Guarda se cada pergunta já foi contabilizada
+    const [scoredAnswers, setScoredAnswers] = useState<
+        Record<number, boolean>
+    >({});
 
     return (
         <main className="bg-white flex flex-col w-full min-h-screen">
@@ -131,7 +440,7 @@ export default function QuizPage() {
                         </div>
 
                     </div>
-
+                    
                     <Timer />
                 </article>
 
@@ -145,6 +454,8 @@ export default function QuizPage() {
                     nextNumber={next}
                     prevNumber={prev}
                     questionList={currentQuestions}
+                    selectedAnswer={answersByQuestion[questionNumber] ?? null}
+                    onSelectAnswer={handleSelectAnswer}
                 />
 
             </section>
