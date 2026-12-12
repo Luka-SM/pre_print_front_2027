@@ -6,7 +6,11 @@ import { LuServer, LuCodeXml, LuBriefcaseBusiness } from "react-icons/lu";
 import { FiPenTool } from "react-icons/fi";
 import { VscTypeHierarchy } from "react-icons/vsc";
 import { BiConversation } from "react-icons/bi";
-import { getScores, type ScoresByArea } from "../services/quizService";
+import {
+    getScores,
+    type ScoresByArea,
+} from "../services/quizService";
+import { subscribeToResultChanges, supabase } from "../services/supabase";
 
 interface AllScoresProps {
     openPopUp: () => void,
@@ -68,22 +72,41 @@ export default function AllScores({ openPopUp }: AllScoresProps) {
     // Primeira carga
     useEffect(() => {
         let cancelled = false;
-    
-        getScores()
-            .then((data) => {
-                if (!cancelled) setScoresByArea(data);
-            })
-            .catch((err) => {
+
+        const loadScores = async (initialLoad = false) => {
+            try {
+                const data = await getScores();
+                if (!cancelled) {
+                    setScoresByArea(data);
+                    setError(false);
+                }
+            } catch (err) {
                 console.error("Falha ao buscar placar:", err);
                 if (!cancelled) setError(true);
-            })
-            .finally(() => {
-                if (!cancelled) setLoading(false);
-            });
-    
-        // Evita atualizar estado se o componente for desmontado antes da resposta
+            } finally {
+                if (initialLoad && !cancelled) setLoading(false);
+            }
+        };
+
+        void loadScores(true);
+        const unsubscribe = subscribeToResultChanges(
+            () => void loadScores(),
+            (err) => {
+                console.error("Falha na conexão em tempo real do placar:", err);
+                if (!cancelled) setError(true);
+            },
+        );
+
+        const pollingInterval = !supabase && !import.meta.env.PROD
+            ? window.setInterval(() => void loadScores(), 5000)
+            : undefined;
+
         return () => {
             cancelled = true;
+            unsubscribe();
+            if (pollingInterval !== undefined) {
+                window.clearInterval(pollingInterval);
+            }
         };
     }, []);
     
@@ -98,6 +121,7 @@ export default function AllScores({ openPopUp }: AllScoresProps) {
         try {
             const data = await getScores();
             setScoresByArea(data);
+            setError(false);
         } catch (err) {
             console.error("Falha ao atualizar placar:", err);
             setError(true);

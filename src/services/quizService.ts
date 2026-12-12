@@ -1,4 +1,5 @@
 import { request } from "./api";
+import { requireSupabase } from "./supabase";
 
 /* ---------- POST: salvar resultado ---------- */
 
@@ -14,7 +15,26 @@ export interface QuizResultResponse {
     id: string;
 }
 
-export function saveQuizResult(payload: QuizResultPayload) {
+export async function saveQuizResult(payload: QuizResultPayload): Promise<QuizResultResponse> {
+    const supabase = requireSupabase();
+    if (supabase) {
+        const { data, error } = await supabase
+            .from("quiz_results")
+            .insert({
+                name: payload.name,
+                area: payload.area,
+                questions: payload.questions,
+                correct_answers: payload.correctAnswers,
+                time: payload.time,
+            })
+            .select("id")
+            .single();
+        if (error) {
+            throw new Error(`Could not save quiz result: ${error.message}`);
+        }
+        return { id: data.id };
+    }
+
     return request<QuizResultResponse>("/results", {
         method: "POST",
         body: JSON.stringify(payload),
@@ -46,9 +66,7 @@ const timeToSeconds = (time: string) => {
     return m * 60 + s;
 };
 
-export async function getScores(): Promise<ScoresByArea> {
-    const results = await request<ApiResult[]>("/results", { method: "GET" });
-
+function groupAndSortResults(results: ApiResult[]): ScoresByArea {
     const grouped: ScoresByArea = {};
 
     for (const item of results) {
@@ -75,4 +93,29 @@ export async function getScores(): Promise<ScoresByArea> {
     }
 
     return grouped;
+}
+
+export async function getScores(): Promise<ScoresByArea> {
+    const supabase = requireSupabase();
+    if (supabase) {
+        const { data, error } = await supabase
+            .from("quiz_results")
+            .select("id, name, area, correct_answers, time");
+        if (error) {
+            throw new Error(`Could not load quiz results: ${error.message}`);
+        }
+
+        return groupAndSortResults(
+            data.map((item) => ({
+                id: item.id,
+                name: item.name,
+                area: item.area,
+                correctAnswers: item.correct_answers,
+                time: item.time,
+            })),
+        );
+    }
+
+    const results = await request<ApiResult[]>("/results", { method: "GET" });
+    return groupAndSortResults(results);
 }
