@@ -5,6 +5,7 @@ import { Routes, Route } from 'react-router-dom';
 import Results from "./pages/Results";
 
 export default function App() {
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />

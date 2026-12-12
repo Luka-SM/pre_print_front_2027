@@ -1,12 +1,11 @@
-
-
+import logo from "../assets/images/dev_logo_pre_print_2027.jpeg"
 
 export default function Header() {
     return(
         <main className="bg-[#F8F9FB] flex w-full h-20 items-center justify-between px-80">
             <section className="flex gap-6 items-center">
                 <article className="flex gap-4">
-                    <div className="bg-[#0E1626] h-12 w-12 rounded-lg"></div>
+                    <img src={logo} className="bg-cover h-12 w-12 rounded-lg" alt="Logo Dev"/>
                     <div className="flex flex-col justify-center">
                         <h1 className="font-semibold">Dev Community</h1>
                         <h2 className="text-xs text-gray-700">MAUÁ · CONECTANDO TALENTOS</h2>

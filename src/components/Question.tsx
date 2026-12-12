@@ -1,10 +1,5 @@
-
 import { FaArrowRight } from "react-icons/fa6";
-import type { QuestionProps } from "../pages/QuizPage";
-import { useNavigate } from "react-router-dom";
-
-
-type AnswerOption = "A" | "B" | "C" | "D";
+import type { QuestionProps, AnswerOption } from "../pages/QuizPage";
 
 interface QuestionPageProps {
     questionNumber: number;
@@ -13,6 +8,7 @@ interface QuestionPageProps {
     questionList: QuestionProps[];
     selectedAnswer: AnswerOption | null;
     onSelectAnswer: (answer: AnswerOption) => void;
+    onFinish: () => void;
 }
 
 export default function Question({
@@ -21,16 +17,16 @@ export default function Question({
     prevNumber,
     questionList,
     selectedAnswer,
-    onSelectAnswer
+    onSelectAnswer,
+    onFinish,
 }: QuestionPageProps) {
-    
-    const navigate = useNavigate()
+    const isLastQuestion = questionNumber === questionList.length;
+
     const handleNext = () => {
-        if (questionNumber === questionList.length) {
-            navigate("/results");
+        if (isLastQuestion) {
+            onFinish();
             return;
         }
-    
         nextNumber();
     };
 
@@ -40,24 +36,18 @@ export default function Question({
 
     if (!currentQuestion) return null;
 
-    const answerList: {
-        option: AnswerOption;
-        value: string;
-    }[] = [
+    const answerList: { option: AnswerOption; value: string }[] = [
         { option: "A", value: currentQuestion.optionA },
         { option: "B", value: currentQuestion.optionB },
         { option: "C", value: currentQuestion.optionC },
         { option: "D", value: currentQuestion.optionD },
     ];
 
-
     return (
         <main className="flex flex-col gap-8">
-
             <section className="flex flex-col gap-4">
-
                 <p className="text-xs text-gray-800 font-semibold">
-                    PERGUNTA 0{questionNumber}
+                    PERGUNTA {String(questionNumber).padStart(2, "0")}
                 </p>
 
                 <h1 className="text-3xl font-bold wrap-break-word">
@@ -65,9 +55,7 @@ export default function Question({
                 </h1>
 
                 <section className="flex flex-col gap-4">
-
                     {answerList.map((answer) => {
-
                         const isSelected = selectedAnswer === answer.option;
 
                         return (
@@ -84,13 +72,15 @@ export default function Question({
                                     }
                                 `}
                             >
-                                <h2 className={`
-                                    border rounded-md px-2
-                                    ${isSelected
-                                        ? "border-blue-600 text-blue-700"
-                                        : "border-gray-400"
-                                    }
-                                `}>
+                                <h2
+                                    className={`
+                                        border rounded-md px-2
+                                        ${isSelected
+                                            ? "border-blue-600 text-blue-700"
+                                            : "border-gray-400"
+                                        }
+                                    `}
+                                >
                                     {answer.option}
                                 </h2>
 
@@ -98,14 +88,12 @@ export default function Question({
                             </article>
                         );
                     })}
-
                 </section>
             </section>
 
             <hr className="w-full text-gray-300" />
 
             <section className="flex justify-between">
-
                 <button
                     onClick={prevNumber}
                     disabled={questionNumber === 1}
@@ -127,16 +115,10 @@ export default function Question({
                         }
                     `}
                 >
-                    {questionNumber === questionList.length
-                        ? <p>Finalizar quiz</p>
-                        : <p>Próxima pergunta</p>
-                    }
-
+                    <p>{isLastQuestion ? "Finalizar quiz" : "Próxima pergunta"}</p>
                     <FaArrowRight />
                 </button>
-
             </section>
-
         </main>
     );
 }

@@ -8,6 +8,8 @@ import QuizesTitle from "../components/QuizesTitle";
 import ScoreTitle from "../components/ScoreTitle";
 import QuizPopUp from "../components/QuizPopUp";
 
+
+
 export default function Home() {
 
     const [popUpOpen, setPopUpOpen] = useState(false);
@@ -26,8 +28,7 @@ export default function Home() {
         <main className="relative bg-white w-full min-h-screen flex flex-col items-center overflow-y-auto scrollbar-none">
 
             <section
-                onClick={closePopUp}
-                className={`fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity duration-300 ${popUpOpen ? "opacity-100 z-40 pointer-events-auto" : "opacity-0 -z-10 pointer-events-none"}`}
+                className={`fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${popUpOpen ? "opacity-100 z-40 pointer-events-auto" : "opacity-0 -z-10 pointer-events-none"}`}
             />
 
             <QuizPopUp
