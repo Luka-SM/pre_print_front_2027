@@ -1,4 +1,3 @@
-
 import { FaArrowRight } from "react-icons/fa6";
 import QuizCard from "./QuizCard";
 import { LuServer, LuCodeXml, LuBriefcaseBusiness } from "react-icons/lu";
@@ -8,6 +7,7 @@ import { BiConversation } from "react-icons/bi";
 import { IoClose } from "react-icons/io5";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getQuestionCount } from "../data/quizData";
 
 interface QuizPopUpProps {
     close: () => void,
@@ -103,6 +103,7 @@ export default function QuizPopUp({ close, open, selectedArea, onSelectArea }: Q
                                 textColor={area.textColor}
                                 area={area.area}
                                 text={area.text}
+                                questionCount={getQuestionCount(area.area)}
                                 selected={selectedArea === area.area}
                                 onSelect={() => onSelectArea(area.area)}
                             />

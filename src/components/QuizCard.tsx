@@ -1,4 +1,3 @@
-
 import type { IconType } from "react-icons";
 import { GoArrowUpRight } from "react-icons/go";
 
@@ -8,6 +7,7 @@ interface QuizCardProps {
     textColor: string,
     area: string,
     text: string,
+    questionCount: number,
     selected: boolean,
     onSelect: () => void,
 }
@@ -18,6 +18,7 @@ export default function QuizCard({
     textColor,
     area,
     text,
+    questionCount,
     selected,
     onSelect
 }: QuizCardProps) {
@@ -49,7 +50,7 @@ export default function QuizCard({
             </section>
 
             <h2 className="flex text-xs wrap-break-word text-gray-500">
-                5 perguntas · {text}
+                {questionCount} {questionCount === 1 ? "pergunta" : "perguntas"} · {text}
             </h2>
 
         </main>

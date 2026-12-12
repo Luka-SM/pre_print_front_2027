@@ -1,5 +1,5 @@
 import { FaArrowRight } from "react-icons/fa6";
-import type { QuestionProps, AnswerOption } from "../pages/QuizPage";
+import type { QuestionProps, AnswerOption } from "../data/quizData";
 
 interface QuestionPageProps {
     questionNumber: number;

@@ -80,7 +80,9 @@ export default function Results() {
                 </article>
 
                 <article className="flex w-full justify-center">
-                    <div className="relative flex items-center justify-center w-36 h-36 border-4 border-gray-300 rounded-full">
+                    <div className={`
+                    ${correctAnswers < minimumGood ? `border-yellow-400` : correctAnswers < excelent ? `border-blue-400` : `border-green-400`}
+                    relative flex items-center justify-center w-36 h-36 border-4 rounded-full`}>
                         <p className="text-xl text-gray-500 font-semibold">
                             <strong className="text-5xl font-bold text-black">{correctAnswers}</strong>/{questions}
                         </p>
